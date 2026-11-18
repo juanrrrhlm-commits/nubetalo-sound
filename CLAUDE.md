@@ -7,3 +7,9 @@
 - Usa las skills, agentes y comandos de ECC siempre que apliquen: planificación antes de implementar, TDD, revisión de código (`/code-review`), revisión de seguridad y verificación antes de dar algo por terminado.
 - Si `/plugin list` no muestra `ecc@ecc`, ejecuta `/plugin marketplace add https://github.com/affaan-m/ECC` y `/plugin install ecc@ecc`.
 - No apiles instalaciones: no ejecutes `install.sh --profile full` encima del plugin.
+
+## LLM Council (Ole Lehmann) — skill general del proyecto
+
+- Skill `llm-council` en `.claude/skills/llm-council/` (fuente: https://github.com/aiwithremy/claude-skills-llm-council, de Ole Lehmann).
+- Úsala siempre que haya una decisión con costo real de equivocarse o el usuario diga "council this", "pressure-test this", "debate this", "estoy dudando entre X e Y": 5 asesores en paralelo, revisión anónima entre pares y veredicto del chairman, presentado en el chat.
+- No la uses para preguntas triviales o de una sola respuesta correcta.
