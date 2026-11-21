@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "normativa-colombia": {
+      "command": "npx",
+      "args": ["-y", "normativa-colombia-mcp@latest"]
+    }
+  }
+}

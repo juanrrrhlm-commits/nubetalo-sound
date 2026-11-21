@@ -13,3 +13,10 @@
 - Skill `llm-council` en `.claude/skills/llm-council/` (fuente: https://github.com/aiwithremy/claude-skills-llm-council, de Ole Lehmann).
 - Úsala siempre que haya una decisión con costo real de equivocarse o el usuario diga "council this", "pressure-test this", "debate this", "estoy dudando entre X e Y": 5 asesores en paralelo, revisión anónima entre pares y veredicto del chairman, presentado en el chat.
 - No la uses para preguntas triviales o de una sola respuesta correcta.
+
+## MCP de normativa colombiana
+
+- Servidor `normativa-colombia` (https://github.com/Angelthebestone/Normativa-colombiana-MCP) declarado en `.mcp.json`.
+- Úsalo para consultar leyes, decretos y jurisprudencia de Colombia. Verifica siempre la vigencia en SUIN-Juriscol: no sustituye asesoría legal.
+- Las consultas viajan a servidores del Estado colombiano con la IP del usuario; no consultar datos sensibles de procesos personales.
+- Requiere acceso de red a los dominios `.gov.co` y `normograma.info`.
