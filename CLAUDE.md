@@ -20,3 +20,4 @@
 - Úsalo para consultar leyes, decretos y jurisprudencia de Colombia. Verifica siempre la vigencia en SUIN-Juriscol: no sustituye asesoría legal.
 - Las consultas viajan a servidores del Estado colombiano con la IP del usuario; no consultar datos sensibles de procesos personales.
 - Requiere acceso de red a los dominios `.gov.co` y `normograma.info`.
+- En la nube, `NODE_USE_ENV_PROXY=1` (en `.mcp.json`) hace que Node use el proxy del entorno; sin eso las consultas fallan con ENOTFOUND. Es inofensivo en local.

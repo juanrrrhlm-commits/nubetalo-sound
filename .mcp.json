@@ -2,7 +2,10 @@
   "mcpServers": {
     "normativa-colombia": {
       "command": "npx",
-      "args": ["-y", "normativa-colombia-mcp@latest"]
+      "args": ["-y", "normativa-colombia-mcp@latest"],
+      "env": {
+        "NODE_USE_ENV_PROXY": "1"
+      }
     }
   }
 }
