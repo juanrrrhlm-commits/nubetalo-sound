@@ -21,3 +21,11 @@
 - Las consultas viajan a servidores del Estado colombiano con la IP del usuario; no consultar datos sensibles de procesos personales.
 - Requiere acceso de red a los dominios `.gov.co` y `normograma.info`.
 - En la nube, `NODE_USE_ENV_PROXY=1` (en `.mcp.json`) hace que Node use el proxy del entorno; sin eso las consultas fallan con ENOTFOUND. Es inofensivo en local.
+
+## Reparto de modelos entre agentes (líder piensa, Sonnet escribe, Haiku explora)
+
+- **Líder (sesión principal):** planifica, decide y revisa. No leas archivos masivamente ni escribas grandes bloques de código tú mismo.
+- **Exploración y lectura** → subagente `Explore` (Haiku, solo lectura, definido en `.claude/agents/Explore.md`). Úsalo siempre antes de leer varios archivos.
+- **Escritura de código** → subagente `implementer` (Sonnet, `.claude/agents/implementer.md`) con instrucciones concretas.
+- Para pensar a fondo o decidir arquitectura, el líder debería ser Opus (`/model opus`); si la sesión ya es Sonnet, igual delega la lectura a `Explore`.
+- Los agentes de ECC (`ecc:planner`, `ecc:code-reviewer`, etc.) se siguen usando para planificar y revisar.
