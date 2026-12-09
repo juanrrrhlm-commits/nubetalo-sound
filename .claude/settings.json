@@ -5,9 +5,17 @@
         "source": "github",
         "repo": "affaan-m/ECC"
       }
+    },
+    "blender-developer-tools": {
+      "source": {
+        "source": "github",
+        "repo": "TMHSDigital/Blender-Developer-Tools",
+        "ref": "plugin-dist"
+      }
     }
   },
   "enabledPlugins": {
-    "ecc@ecc": true
+    "ecc@ecc": true,
+    "blender-developer-tools@blender-developer-tools": true
   }
 }

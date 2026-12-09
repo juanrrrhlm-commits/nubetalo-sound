@@ -21,3 +21,10 @@
 - Las consultas viajan a servidores del Estado colombiano con la IP del usuario; no consultar datos sensibles de procesos personales.
 - Requiere acceso de red a los dominios `.gov.co` y `normograma.info`.
 - En la nube, `NODE_USE_ENV_PROXY=1` (en `.mcp.json`) hace que Node use el proxy del entorno; sin eso las consultas fallan con ENOTFOUND. Es inofensivo en local.
+
+## Blender (código 3D con Python/bpy)
+
+- Plugin `blender-developer-tools` (https://github.com/TMHSDigital/Blender-Developer-Tools, rama `plugin-dist`) habilitado en `.claude/settings.json`: 26 skills (bmesh, geometry nodes, materiales procedurales, scripts headless, exportación a motores, add-ons, Blender 4.5 LTS y 5.x) más la skill `blender-rules` con guardarraíles contra errores comunes de la API.
+- Úsalo siempre que se escriba o revise código `bpy`/Blender. Para scripts, preferir ejecución headless (`blender --background --python script.py`).
+- Licencia del contenido: CC BY-NC-ND 4.0 (no comercial, sin derivadas). Por eso se instala como plugin y **no se copian sus archivos al repo**.
+- El plugin opcional `blender-live-session` (MCP oficial de Blender, requiere Blender 5.1+ y `uv` en la máquina local) **no** está habilitado.
