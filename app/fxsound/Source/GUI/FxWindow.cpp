@@ -35,6 +35,8 @@ FxWindow::FxWindow(String name) : title_bar_(name), content_(nullptr)
 
 FxWindow::~FxWindow()
 {
+	// Dropping the look and feel re-lays out the title bar; without this it touched buttons already destroyed (heap corruption on exit).
+	title_bar_.forgetToolbarButtons();
 	setLookAndFeel(nullptr);
 }
 

@@ -33,7 +33,7 @@ Los altavoces del portátil suenan planos y los auriculares baratos no tienen gr
 </p>
 
 ## Instalación (1 minuto)
-1. Descarga **`NubetaloSound-Setup-1.0.1.exe`** desde [Releases](../../releases/latest).
+1. Descarga **`NubetaloSound-Setup-1.0.2.exe`** desde [Releases](../../releases/latest).
 2. Ábrelo y sigue el asistente. Pide permisos de administrador porque instala un **dispositivo de audio virtual** (así Windows puede enviar el sonido a la app).
 3. Abre Nubetalo Sound, enciende el interruptor y elige un preajuste.
 

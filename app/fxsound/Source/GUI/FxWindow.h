@@ -66,6 +66,8 @@ protected:
 		void startLogoAnimation();
 		void stopLogoAnimation();
 		void addToolbarButton(Button* toolbarButton, bool right_aligned=true);
+		// The buttons belong to the derived window and die before ~FxWindow runs.
+		void forgetToolbarButtons() { toolbar_buttons_.clear(); }
 
 	private:
 		static constexpr int ICON_WIDTH = 176;
