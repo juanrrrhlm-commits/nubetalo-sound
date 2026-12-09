@@ -28,6 +28,51 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "../Utils/SysInfo/SysInfo.h"
 #include <iostream>
 #include <cstdio>
+#include <mmreg.h>
+#include <mmdeviceapi.h>
+#include <wrl/client.h>
+#include "PolicyConfig.h"
+
+// Windows can leave the virtual "FxSound Audio Enhancer" endpoint disabled (driver or chipset updates). The app
+// then thinks the device is missing and shows the playback-device error, so switch it back on before looking.
+static void enableDisabledVirtualDevice()
+{
+	Microsoft::WRL::ComPtr<IMMDeviceEnumerator> enumerator;
+	Microsoft::WRL::ComPtr<IMMDeviceCollection> devices;
+	UINT count = 0;
+	if (FAILED(CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL, IID_PPV_ARGS(&enumerator))) ||
+		FAILED(enumerator->EnumAudioEndpoints(eRender, DEVICE_STATE_DISABLED, &devices)) ||
+		FAILED(devices->GetCount(&count)))
+		return;
+
+	const PROPERTYKEY friendly_name = { { 0xa45c254e, 0xdf1c, 0x4efd, { 0x80, 0x20, 0x67, 0xd1, 0x46, 0xa8, 0x50, 0xe0 } }, 14 };
+	bool changed = false;
+	for (UINT i = 0; i < count; ++i)
+	{
+		Microsoft::WRL::ComPtr<IMMDevice> device;
+		Microsoft::WRL::ComPtr<IPropertyStore> props;
+		PROPVARIANT name;
+		PropVariantInit(&name);
+		if (FAILED(devices->Item(i, &device)) ||
+			FAILED(device->OpenPropertyStore(STGM_READ, &props)) ||
+			FAILED(props->GetValue(friendly_name, &name)))
+			continue;
+
+		bool is_fx = name.vt == VT_LPWSTR && wcsstr(name.pwszVal, L"FxSound Audio Enhancer") != nullptr;
+		PropVariantClear(&name);
+		LPWSTR id = nullptr;
+		if (is_fx && SUCCEEDED(device->GetId(&id)))
+		{
+			Microsoft::WRL::ComPtr<IPolicyConfig> policy;
+			if (SUCCEEDED(CoCreateInstance(__uuidof(CPolicyConfigClient), nullptr, CLSCTX_ALL, IID_PPV_ARGS(&policy))) && SUCCEEDED(policy->SetEndpointVisibility(id, TRUE)))
+				changed = true;
+			CoTaskMemFree(id);
+		}
+	}
+
+	if (changed)
+		Thread::sleep(500);
+}
 
 class FxDeviceErrorMessage : public FxWindow
 {
@@ -703,6 +748,8 @@ void FxController::init(FxMainWindow* main_window, FxSystemTrayView* system_tray
 		main_window_ = main_window;
 		audio_passthru_ = audio_passthru;
 		system_tray_view_ = system_tray_view;
+
+		enableDisabledVirtualDevice();
 
 		if (audio_passthru_->init() != 0)
 		{

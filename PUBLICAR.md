@@ -1,9 +1,9 @@
-﻿# CÃ³mo publicar Nubetalo Sound 1.0.2
+﻿# CÃ³mo publicar Nubetalo Sound 1.0.3
 
 1. Crear el repositorio pÃºblico en GitHub (ej. `Nubetalo/nubetalo-sound`) y subir esta carpeta (`git remote add origin ...`, `git push -u origin main`). JUCE no se sube: se descarga aparte (ver README).
-2. Crear una *Release* con la etiqueta `v1.0.2` y adjuntar:
-   - `installer/output/NubetaloSound-Setup-1.0.2.exe`
-   - SHA-256: `76b07f9a5be08881623665f03bcbf7b054303afa62f6b86561e8646453e65509`
+2. Crear una *Release* con la etiqueta `v1.0.3` y adjuntar:
+   - `installer/output/NubetaloSound-Setup-1.0.3.exe`
+   - SHA-256: `88514e3baf9e065f34bbef2b6ba8804d7db98dad1d0668b51ccc135a0ef1cd53`
 3. En la descripciÃ³n de la release: enlace al cÃ³digo fuente (obligatorio por la AGPL), aviso de que el instalador no estÃ¡ firmado (SmartScreen puede avisar: "MÃ¡s informaciÃ³n" > "Ejecutar de todos modos") y que el dispositivo virtual de audio es de FxSound.
 4. Antes de cada versiÃ³n nueva: `tools\build_release.sh`, `python tools\scan_binary.py app\bin\x64\NubetaloSound.exe`, `tools\make_installer.ps1`, pruebas de `tools\dsp_test`.
 
